@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目经历 · Qihang Zhang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: { graphite: '#1f2937', engineering: '#4f79a7' }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gradient-to-br from-white via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 text-gray-800 dark:text-gray-100">
+  <style>
+    .card { position: relative; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(79,121,167,.15) }
+    .overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(79,121,167,.08), rgba(255,255,255,.0)); opacity: 0; transition: opacity .25s ease; pointer-events: none }
+    .card:hover .overlay { opacity: 1 }
+    
+    /* 工程感图案系统 */
+    .pattern-fe-grid { position: absolute; inset: -10%; background-image:
+      linear-gradient(rgba(79,121,167,.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,121,167,.35) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px; opacity: .06; pointer-events: none }
+    .pattern-dots { position: absolute; inset: 0; background-image:
+      radial-gradient(rgba(79,121,167,.35) 1px, transparent 1px);
+      background-size: 14px 14px; opacity: .06; pointer-events: none }
+    .pattern-cad-lines { position: absolute; inset: 0; opacity: .08; pointer-events: none }
+    .pattern-cad-lines::before {
+      content: '';
+      position: absolute;
+      top: 20%; left: 10%; right: 10%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(79,121,167,.4), transparent)
+    }
+    .pattern-cad-lines::after {
+      content: '';
+      position: absolute;
+      top: 70%; left: 15%; right: 15%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(79,121,167,.3), transparent)
+    }
+    
+    /* 导航当前页面高亮 */
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-link.active {
+      color: #4f79a7;
+      font-weight: 600;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #4f79a7;
+      border-radius: 1px;
+    }
+    
+    /* 页面占满一屏 */
+    .full-page-section {
+      min-height: calc(100vh - 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .full-page-section-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    /* 时间轴样式 */
+    .timeline-line {
+      position: absolute;
+      left: 32px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(79,121,167,.3), rgba(79,121,167,.1));
+    }
+    .timeline-dot {
+      position: absolute;
+      left: 24px;
+      width: 18px;
+      height: 18px;
+      background: #4f79a7;
+      border: 3px solid white;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,.1);
+    }
+    
+    .pill { display: inline-block; padding: 2px 8px; font-size: 12px; border: 1px solid rgba(79,121,167,.35); border-radius: 999px; color: #4f79a7; margin-right: 6px }
+  </style>
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-white/80 dark:bg-gray-900/70 border-b border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
+      <a href="./index.html" class="font-semibold">Qihang Zhang</a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="./index.html" class="nav-link text-sm">简介</a>
+        <a href="./education.html" class="nav-link text-sm">教育</a>
+        <a href="./projects.html" class="nav-link text-sm active">项目</a>
+        <a href="./skills.html" class="nav-link text-sm">技能</a>
+        <a href="./contact.html" class="nav-link text-sm">联系</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" class="px-3 py-1 text-sm rounded border border-gray-300 dark:border-gray-700">浅色</button>
+      </div>
+    </div>
+  </header>
+  <main class="pt-20">
+    <!-- 项目页面 - 完整占满首屏 -->
+    <section class="full-page-section max-w-5xl mx-auto px-4">
+      <div class="full-page-section-content">
+        <div class="pattern-cad-lines"></div>
+        
+        <!-- 页面标题 -->
+        <div class="text-center mb-12">
+          <h1 class="text-4xl font-semibold text-gray-900 dark:text-white mb-4">项目经历</h1>
+          <div class="w-20 h-1 bg-engineering mx-auto rounded"></div>
+        </div>
+        
+        <!-- 项目时间轴 -->
+        <div class="relative">
+          <div class="timeline-line"></div>
+          
+          <!-- 项目1：航空铝合金结构件有限元强度与疲劳分析 -->
+          <div class="relative mb-12">
+            <div class="timeline-dot" style="top: 24px;"></div>
+            <div class="ml-16">
+              <div class="p-8 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-800 card aux-corner relative">
+                <div class="pattern-fe-grid"></div>
+                <div class="overlay"></div>
+                
+                <!-- 项目头部 -->
+                <div class="flex items-start justify-between mb-6">
+                  <div>
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                      航空铝合金结构件有限元强度与疲劳分析
+                    </h2>
+                    <div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+                      <span class="px-2 py-1 bg-engineering/10 text-engineering rounded font-medium">2024.03 – 2024.09</span>
+                      <span>结构强度分析</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- 项目内容 -->
+                <div class="space-y-6">
+                  <!-- ① 项目背景 -->
+                  <div>
+                    <h3 class="font-semibold text-engineering mb-2 flex items-center gap-2">
+                      <span class="w-6 h-6 bg-engineering text-white rounded-full text-xs flex items-center justify-center">①</span>
+                      项目背景
+                    </h3>
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                      航空结构件在复杂载荷环境下的安全性评估是飞机设计的关键环节。本项目针对某型飞机机翼连接件，
+                      需要在多种飞行工况下进行结构强度与疲劳寿命分析，为设计优化提供数据支撑。
+                    </p>
+                  </div>
+                  
+                  <!-- ② 工程难点 -->
+                  <div>
+                    <h3 class="font-semibold text-engineering mb-2 flex items-center gap-2">
+                      <span class="w-6 h-6 bg-engineering text-white rounded-full text-xs flex items-center justify-center">②</span>
+                      工程难点
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium mb-1">多工况载荷耦合</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">静载、动载、疲劳载荷的复合作用分析</div>
+                      </div>
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium mb-1">疲劳寿命预测</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">S-N曲线拟合与Miner线性累积损伤理论应用</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- ③ 技术方案 -->
+                  <div>
+                    <h3 class="font-semibold text-engineering mb-2 flex items-center gap-2">
+                      <span class="w-6 h-6 bg-engineering text-white rounded-full text-xs flex items-center justify-center">③</span>
+                      技术方案
+                    </h3>
+                    <div class="space-y-3">
+                      <div class="flex items-start gap-3">
+                        <span class="w-2 h-2 bg-engineering rounded-full mt-2"></span>
+                        <div>
+                          <div class="font-medium">有限元建模</div>
+                          <div class="text-sm text-gray-600 dark:text-gray-400">采用C3D8R单元，网格尺寸3mm，重点区域细化至1mm，总单元数约15万</div>
+                        </div>
+                      </div>
+                      <div class="flex items-start gap-3">
+                        <span class="w-2 h-2 bg-engineering rounded-full mt-2"></span>
+                        <div>
+                          <div class="font-medium">材料本构</div>
+                          <div class="text-sm text-gray-600 dark:text-gray-400">铝合金弹塑性本构模型，考虑应变率效应，基于真实材料试验数据</div>
+                        </div>
+                      </div>
+                      <div class="flex items-start gap-3">
+                        <span class="w-2 h-2 bg-engineering rounded-full mt-2"></span>
+                        <div>
+                          <div class="font-medium">边界条件</div>
+                          <div class="text-sm text-gray-600 dark:text-gray-400">模拟实际装配约束，施加气动载荷、惯性载荷6种工况</div>
+                        </div>
+                      </div>
+                      <div class="flex items-start gap-3">
+                        <span class="w-2 h-2 bg-engineering rounded-full mt-2"></span>
+                        <div>
+                          <div class="font-medium">Python自动化</div>
+                          <div class="text-sm text-gray-600 dark:text-gray-400">编写批处理脚本实现参数化分析，自动生成应力云图与报告</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- ④ 个人贡献 -->
+                  <div>
+                    <h3 class="font-semibold text-engineering mb-2 flex items-center gap-2">
+                      <span class="w-6 h-6 bg-engineering text-white rounded-full text-xs flex items-center justify-center">④</span>
+                      个人贡献
+                    </h3>
+                    <div class="p-4 rounded-lg bg-engineering/5 border-l-4 border-engineering">
+                      <div class="text-gray-800 dark:text-gray-200">
+                        <strong>独立负责</strong>从几何清理到结果分析的全流程仿真工作，
+                        包括网格划分策略制定、收敛性验证、Python后处理脚本开发。
+                        <strong>主导</strong>了6种载荷工况的对比分析，提出结构优化建议。
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- ⑤ 成果与能力映射 -->
+                  <div>
+                    <h3 class="font-semibold text-engineering mb-2 flex items-center gap-2">
+                      <span class="w-6 h-6 bg-engineering text-white rounded-full text-xs flex items-center justify-center">⑤</span>
+                      成果与能力映射
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium text-engineering mb-1">工程严谨性</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">通过网格收敛性验证，确保计算精度控制在5%以内</div>
+                      </div>
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium text-engineering mb-1">工程效率意识</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Python自动化脚本将分析效率提升80%，减少重复工作</div>
+                      </div>
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium text-engineering mb-1">问题解决能力</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">识别出原设计应力集中点，提出优化方案降低应力18%</div>
+                      </div>
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium text-engineering mb-1">工程表达能力</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">撰写完整分析报告，为设计部门提供可执行建议</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- 技术标签 -->
+                  <div class="flex flex-wrap gap-2 pt-4">
+                    <span class="pill">Abaqus</span>
+                    <span class="pill">HyperMesh</span>
+                    <span class="pill">Python</span>
+                    <span class="pill">疲劳分析</span>
+                    <span class="pill">结构优化</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 项目2：复合材料层合板参数化仿真 -->
+          <div class="relative mb-12">
+            <div class="timeline-dot" style="top: 24px;"></div>
+            <div class="ml-16">
+              <div class="p-8 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-800 card aux-corner relative">
+                <div class="pattern-fe-grid"></div>
+                <div class="overlay"></div>
+                
+                <!-- 项目头部 -->
+                <div class="flex items-start justify-between mb-6">
+                  <div>
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                      复合材料层合板参数化仿真分析
+                    </h2>
+                    <div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+                      <span class="px-2 py-1 bg-engineering/10 text-engineering rounded font-medium">2024.06 – 2024.08</span>
+                      <span>复合材料分析</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- 项目内容 -->
+                <div class="space-y-6">
+                  <!-- ① 项目背景 -->
+                  <div>
+                    <h3 class="font-semibold text-engineering mb-2 flex items-center gap-2">
+                      <span class="w-6 h-6 bg-engineering text-white rounded-full text-xs flex items-center justify-center">①</span>
+                      项目背景
+                    </h3>
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                      复合材料在航空航天领域应用广泛，但铺层设计复杂。本项目旨在建立参数化仿真模型，
+                      系统研究铺层角度、厚度对层合板力学性能的影响规律，为工程设计提供理论依据。
+                    </p>
+                  </div>
+                  
+                  <!-- ② 工程难点 -->
+                  <div>
+                    <h3 class="font-semibold text-engineering mb-2 flex items-center gap-2">
+                      <span class="w-6 h-6 bg-engineering text-white rounded-full text-xs flex items-center justify-center">②</span>
+                      工程难点
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium mb-1">各向异性建模</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">复合材料正交各向异性本构模型的准确实现</div>
+                      </div>
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium mb-1">失效准则判断</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Tsai-Wu、Hashin等多种失效准则的对比分析</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- ③ 技术方案 -->
+                  <div>
+                    <h3 class="font-semibold text-engineering mb-2 flex items-center gap-2">
+                      <span class="w-6 h-6 bg-engineering text-white rounded-full text-xs flex items-center justify-center">③</span>
+                      技术方案
+                    </h3>
+                    <div class="space-y-3">
+                      <div class="flex items-start gap-3">
+                        <span class="w-2 h-2 bg-engineering rounded-full mt-2"></span>
+                        <div>
+                          <div class="font-medium">参数化建模</div>
+                          <div class="text-sm text-gray-600 dark:text-gray-400">使用Python脚本自动生成不同铺层角度的几何模型，铺层范围为[0°,90°]</div>
+                        </div>
+                      </div>
+                      <div class="flex items-start gap-3">
+                        <span class="w-2 h-2 bg-engineering rounded-full mt-2"></span>
+                        <div>
+                          <div class="font-medium">单元选择</div>
+                          <div class="text-sm text-gray-600 dark:text-gray-400">采用SC8R连续壳单元，考虑剪切变形，厚度方向积分点设置为5个</div>
+                        </div>
+                      </div>
+                      <div class="flex items-start gap-3">
+                        <span class="w-2 h-2 bg-engineering rounded-full mt-2"></span>
+                        <div>
+                          <div class="font-medium">边界条件</div>
+                          <div class="text-sm text-gray-600 dark:text-gray-400">四边简支/固支约束，中心点施加集中载荷，模拟面内压缩</div>
+                        </div>
+                      </div>
+                      <div class="flex items-start gap-3">
+                        <span class="w-2 h-2 bg-engineering rounded-full mt-2"></span>
+                        <div>
+                          <div class="font-medium">MATLAB后处理</div>
+                          <div class="text-sm text-gray-600 dark:text-gray-400">开发MATLAB脚本进行刚度矩阵计算与失效包络线绘制</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- ④ 个人贡献 -->
+                  <div>
+                    <h3 class="font-semibold text-engineering mb-2 flex items-center gap-2">
+                      <span class="w-6 h-6 bg-engineering text-white rounded-full text-xs flex items-center justify-center">④</span>
+                      个人贡献
+                    </h3>
+                    <div class="p-4 rounded-lg bg-engineering/5 border-l-4 border-engineering">
+                      <div class="text-gray-800 dark:text-gray-200">
+                        <strong>独立设计</strong>参数化仿真方案，编写Python+MATLAB自动化脚本。
+                        <strong>负责</strong>从材料参数标定到失效分析的全流程研究，
+                        <strong>建立</strong>了铺层优化设计方法。
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- ⑤ 成果与能力映射 -->
+                  <div>
+                    <h3 class="font-semibold text-engineering mb-2 flex items-center gap-2">
+                      <span class="w-6 h-6 bg-engineering text-white rounded-full text-xs flex items-center justify-center">⑤</span>
+                      成果与能力映射
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium text-engineering mb-1">理论分析能力</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">掌握复合材料力学理论，能够进行理论推导与验证</div>
+                      </div>
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium text-engineering mb-1">参数化设计思维</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">建立参数化分析流程，提高设计效率与可重复性</div>
+                      </div>
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium text-engineering mb-1">多学科工具整合</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">熟练使用Abaqus+MATLAB进行联合仿真与数据分析</div>
+                      </div>
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium text-engineering mb-1">工程优化意识</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">基于仿真结果提出铺层优化方案，提升结构性能15%</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- 技术标签 -->
+                  <div class="flex flex-wrap gap-2 pt-4">
+                    <span class="pill">Abaqus</span>
+                    <span class="pill">MATLAB</span>
+                    <span class="pill">复合材料</span>
+                    <span class="pill">参数化设计</span>
+                    <span class="pill">失效分析</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 项目3：螺栓连接结构接触非线性有限元分析 -->
+          <div class="relative mb-12">
+            <div class="timeline-dot" style="top: 24px;"></div>
+            <div class="ml-16">
+              <div class="p-8 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-800 card aux-corner relative">
+                <div class="pattern-fe-grid"></div>
+                <div class="overlay"></div>
+                
+                <!-- 项目头部 -->
+                <div class="flex items-start justify-between mb-6">
+                  <div>
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                      螺栓连接结构接触非线性有限元分析
+                    </h2>
+                    <div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+                      <span class="px-2 py-1 bg-engineering/10 text-engineering rounded font-medium">2024.09 – 2024.11</span>
+                      <span>非线性分析</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- 项目内容 -->
+                <div class="space-y-6">
+                  <!-- ① 项目背景 -->
+                  <div>
+                    <h3 class="font-semibold text-engineering mb-2 flex items-center gap-2">
+                      <span class="w-6 h-6 bg-engineering text-white rounded-full text-xs flex items-center justify-center">①</span>
+                      项目背景
+                    </h3>
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                      螺栓连接是机械结构中的关键连接方式，其接触行为直接影响结构整体性能。
+                      本项目针对某型设备法兰连接，研究预紧力、载荷工况对连接刚度与应力分布的影响规律。
+                    </p>
+                  </div>
+                  
+                  <!-- ② 工程难点 -->
+                  <div>
+                    <h3 class="font-semibold text-engineering mb-2 flex items-center gap-2">
+                      <span class="w-6 h-6 bg-engineering text-white rounded-full text-xs flex items-center justify-center">②</span>
+                      工程难点
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium mb-1">接触非线性收敛</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">多体接触问题的数值稳定性与收敛性控制</div>
+                      </div>
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium mb-1">预紧力模拟</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">螺栓预紧力的准确施加与工况变化的影响</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- ③ 技术方案 -->
+                  <div>
+                    <h3 class="font-semibold text-engineering mb-2 flex items-center gap-2">
+                      <span class="w-6 h-6 bg-engineering text-white rounded-full text-xs flex items-center justify-center">③</span>
+                      技术方案
+                    </h3>
+                    <div class="space-y-3">
+                      <div class="flex items-start gap-3">
+                        <span class="w-2 h-2 bg-engineering rounded-full mt-2"></span>
+                        <div>
+                          <div class="font-medium">接触算法设置</div>
+                          <div class="text-sm text-gray-600 dark:text-gray-400">采用面面接触，摩擦系数0.15，使用增强拉格朗日法</div>
+                        </div>
+                      </div>
+                      <div class="flex items-start gap-3">
+                        <span class="w-2 h-2 bg-engineering rounded-full mt-2"></span>
+                        <div>
+                          <div class="font-medium">预紧力施加</div>
+                          <div class="text-sm text-gray-600 dark:text-gray-400">使用Bolt Load施加预紧力，模拟实际拧紧过程</div>
+                        </div>
+                      </div>
+                      <div class="flex items-start gap-3">
+                        <span class="w-2 h-2 bg-engineering rounded-full mt-2"></span>
+                        <div>
+                          <div class="font-medium">网格策略</div>
+                          <div class="text-sm text-gray-600 dark:text-gray-400">接触区域网格细化，单元尺寸1mm，非接触区域3mm</div>
+                        </div>
+                      </div>
+                      <div class="flex items-start gap-3">
+                        <span class="w-2 h-2 bg-engineering rounded-full mt-2"></span>
+                        <div>
+                          <div class="font-medium">载荷步控制</div>
+                          <div class="text-sm text-gray-600 dark:text-gray-400">分步施加预紧力和工作载荷，确保收敛稳定性</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- ④ 个人贡献 -->
+                  <div>
+                    <h3 class="font-semibold text-engineering mb-2 flex items-center gap-2">
+                      <span class="w-6 h-6 bg-engineering text-white rounded-full text-xs flex items-center justify-center">④</span>
+                      个人贡献
+                    </h3>
+                    <div class="p-4 rounded-lg bg-engineering/5 border-l-4 border-engineering">
+                      <div class="text-gray-800 dark:text-gray-200">
+                        <strong>主导</strong>接触非线性仿真方案设计，<strong>解决</strong>了收敛困难问题。
+                        <strong>开发</strong>了参数化分析流程，<strong>建立</strong>了预紧力-刚度关系模型。
+                        <strong>撰写</strong>了完整的技术报告与操作手册。
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- ⑤ 成果与能力映射 -->
+                  <div>
+                    <h3 class="font-semibold text-engineering mb-2 flex items-center gap-2">
+                      <span class="w-6 h-6 bg-engineering text-white rounded-full text-xs flex items-center justify-center">⑤</span>
+                      成果与能力映射
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium text-engineering mb-1">非线性分析专长</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">掌握接触非线性求解技术，能够处理复杂收敛问题</div>
+                      </div>
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium text-engineering mb-1">工程问题抽象能力</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">将实际工程问题转化为合理的有限元模型</div>
+                      </div>
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium text-engineering mb-1">参数化研究思维</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">建立参数影响规律，指导工程设计优化</div>
+                      </div>
+                      <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                        <div class="font-medium text-engineering mb-1">技术文档能力</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">撰写规范的技术报告，便于团队协作与传承</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- 技术标签 -->
+                  <div class="flex flex-wrap gap-2 pt-4">
+                    <span class="pill">Abaqus</span>
+                    <span class="pill">Python</span>
+                    <span class="pill">接触分析</span>
+                    <span class="pill">非线性</span>
+                    <span class="pill">预紧力</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="./main.js"></script>
+</body>
+</html>

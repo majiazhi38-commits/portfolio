@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>技能矩阵 · Qihang Zhang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: { graphite: '#1f2937', engineering: '#4f79a7' }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gradient-to-br from-white via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 text-gray-800 dark:text-gray-100">
+  <style>
+    .card { position: relative; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79,121,167,.12) }
+    
+    /* 工程感图案系统 */
+    .pattern-fe-grid { position: absolute; inset: -10%; background-image:
+      linear-gradient(rgba(79,121,167,.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,121,167,.35) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px; opacity: .06; pointer-events: none }
+    .pattern-dots { position: absolute; inset: 0; background-image:
+      radial-gradient(rgba(79,121,167,.35) 1px, transparent 1px);
+      background-size: 14px 14px; opacity: .06; pointer-events: none }
+    .pattern-parametric { position: absolute; inset: 0; opacity: .05; pointer-events: none }
+    .pattern-parametric::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 200px; height: 200px;
+      border: 1px solid rgba(79,121,167,.3);
+      border-radius: 50%
+    }
+    .pattern-parametric::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);
+      width: 140px; height: 140px;
+      border: 1px solid rgba(79,121,167,.2);
+      border-radius: 50%
+    }
+    
+    /* 导航当前页面高亮 */
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-link.active {
+      color: #4f79a7;
+      font-weight: 600;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #4f79a7;
+      border-radius: 1px;
+    }
+    
+    /* 页面占满一屏 */
+    .full-page-section {
+      min-height: calc(100vh - 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .full-page-section-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    /* 技能等级指示器 */
+    .skill-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .skill-expert { background: #4f79a7 }
+    .skill-advanced { background: rgba(79,121,167,.7) }
+    .skill-intermediate { background: rgba(79,121,167,.5) }
+    .skill-basic { background: rgba(79,121,167,.3) }
+    
+    .pill { display: inline-block; padding: 2px 8px; font-size: 12px; border: 1px solid rgba(79,121,167,.35); border-radius: 999px; color: #4f79a7; margin-right: 6px }
+  </style>
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-white/80 dark:bg-gray-900/70 border-b border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
+      <a href="./index.html" class="font-semibold">Qihang Zhang</a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="./index.html" class="nav-link text-sm">简介</a>
+        <a href="./education.html" class="nav-link text-sm">教育</a>
+        <a href="./projects.html" class="nav-link text-sm">项目</a>
+        <a href="./skills.html" class="nav-link text-sm active">技能</a>
+        <a href="./contact.html" class="nav-link text-sm">联系</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" class="px-3 py-1 text-sm rounded border border-gray-300 dark:border-gray-700">浅色</button>
+      </div>
+    </div>
+  </header>
+  <main class="pt-20">
+    <section class="full-page-section max-w-5xl mx-auto px-4">
+      <div class="full-page-section-content">
+        <div class="pattern-parametric"></div>
+        
+        <!-- 页面标题 -->
+        <div class="text-center mb-12">
+          <h1 class="text-4xl font-semibold text-gray-900 dark:text-white mb-4">技能矩阵</h1>
+          <div class="w-20 h-1 bg-engineering mx-auto rounded"></div>
+        </div>
+        
+        <!-- 主要技能矩阵 -->
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+          <!-- 仿真软件与编程工具 -->
+          <div class="p-8 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-800 card aux-corner relative">
+            <div class="pattern-fe-grid"></div>
+            <div class="relative z-10">
+              <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-6">技术工具</h2>
+              
+              <div class="space-y-6">
+                <!-- 仿真软件 -->
+                <div>
+                  <h3 class="font-medium text-engineering mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">仿真软件</h3>
+                  <div class="grid grid-cols-1 gap-3">
+                    <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-indicator skill-expert"></span>
+                        <span class="font-medium">Abaqus</span>
+                      </div>
+                      <span class="pill text-xs">精通</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-indicator skill-advanced"></span>
+                        <span class="font-medium">ANSYS</span>
+                      </div>
+                      <span class="pill text-xs">熟悉</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-indicator skill-advanced"></span>
+                        <span class="font-medium">HyperMesh</span>
+                      </div>
+                      <span class="pill text-xs">熟悉</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- 编程与工具 -->
+                <div>
+                  <h3 class="font-medium text-engineering mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">编程与工具</h3>
+                  <div class="grid grid-cols-1 gap-3">
+                    <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-indicator skill-advanced"></span>
+                        <span class="font-medium">Python</span>
+                      </div>
+                      <span class="pill text-xs">熟练</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-indicator skill-advanced"></span>
+                        <span class="font-medium">MATLAB</span>
+                      </div>
+                      <span class="pill text-xs">熟练</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-indicator skill-intermediate"></span>
+                        <span class="font-medium">Linux</span>
+                      </div>
+                      <span class="pill text-xs">掌握</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 理论基础 -->
+          <div class="p-8 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-800 card aux-corner relative">
+            <div class="pattern-dots"></div>
+            <div class="relative z-10">
+              <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-6">理论基础</h2>
+              
+              <div class="space-y-6">
+                <!-- 核心理论 -->
+                <div>
+                  <h3 class="font-medium text-engineering mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">核心理论</h3>
+                  <div class="grid grid-cols-1 gap-3">
+                    <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-indicator skill-expert"></span>
+                        <span class="font-medium">有限元理论</span>
+                      </div>
+                      <span class="pill text-xs">精通</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-indicator skill-advanced"></span>
+                        <span class="font-medium">结构力学</span>
+                      </div>
+                      <span class="pill text-xs">熟练</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-indicator skill-advanced"></span>
+                        <span class="font-medium">非线性力学</span>
+                      </div>
+                      <span class="pill text-xs">熟练</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-indicator skill-advanced"></span>
+                        <span class="font-medium">材料力学</span>
+                      </div>
+                      <span class="pill text-xs">熟练</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- 专业方向 -->
+                <div>
+                  <h3 class="font-medium text-engineering mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">专业方向</h3>
+                  <div class="grid grid-cols-1 gap-3">
+                    <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-indicator skill-expert"></span>
+                        <span class="font-medium">接触分析</span>
+                      </div>
+                      <span class="pill text-xs">精通</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-indicator skill-advanced"></span>
+                        <span class="font-medium">材料本构</span>
+                      </div>
+                      <span class="pill text-xs">熟练</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-indicator skill-intermediate"></span>
+                        <span class="font-medium">疲劳分析</span>
+                      </div>
+                      <span class="pill text-xs">掌握</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 技能总结 -->
+        <div class="p-6 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-800 card relative">
+          <div class="pattern-fe-grid"></div>
+          <div class="relative z-10">
+            <h3 class="font-medium text-engineering mb-4">技能总结</h3>
+            <div class="grid md:grid-cols-3 gap-6 text-sm">
+              <div class="text-center p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                <div class="text-2xl font-bold text-engineering mb-2">5+</div>
+                <div class="text-gray-600 dark:text-gray-400">年仿真经验</div>
+              </div>
+              <div class="text-center p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                <div class="text-2xl font-bold text-engineering mb-2">10+</div>
+                <div class="text-gray-600 dark:text-gray-400">项目实践</div>
+              </div>
+              <div class="text-center p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                <div class="text-2xl font-bold text-engineering mb-2">3</div>
+                <div class="text-gray-600 dark:text-gray-400">主攻软件</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="./main.js"></script>
+</body>
+</html>

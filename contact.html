@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系方式 · Qihang Zhang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: { graphite: '#1f2937', engineering: '#4f79a7' }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gradient-to-br from-white via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 text-gray-800 dark:text-gray-100">
+  <style>
+    .card { position: relative; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79,121,167,.12) }
+    
+    /* 工程感图案系统 */
+    .pattern-fe-grid { position: absolute; inset: -10%; background-image:
+      linear-gradient(rgba(79,121,167,.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,121,167,.35) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px; opacity: .06; pointer-events: none }
+    .pattern-dots { position: absolute; inset: 0; background-image:
+      radial-gradient(rgba(79,121,167,.35) 1px, transparent 1px);
+      background-size: 14px 14px; opacity: .06; pointer-events: none }
+    .pattern-cad-lines { position: absolute; inset: 0; opacity: .08; pointer-events: none }
+    .pattern-cad-lines::before {
+      content: '';
+      position: absolute;
+      top: 20%; left: 10%; right: 10%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(79,121,167,.4), transparent)
+    }
+    .pattern-cad-lines::after {
+      content: '';
+      position: absolute;
+      top: 70%; left: 15%; right: 15%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(79,121,167,.3), transparent)
+    }
+    
+    /* 导航当前页面高亮 */
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-link.active {
+      color: #4f79a7;
+      font-weight: 600;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #4f79a7;
+      border-radius: 1px;
+    }
+    
+    /* 页面占满一屏 */
+    .full-page-section {
+      min-height: calc(100vh - 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .full-page-section-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    /* 图标样式 */
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(79,121,167,.2);
+      background: rgba(79,121,167,.05);
+      color: #4f79a7;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .icon-link:hover {
+      background: rgba(79,121,167,.1);
+      border-color: rgba(79,121,167,.4);
+      transform: translateY(-1px);
+    }
+  </style>
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-white/80 dark:bg-gray-900/70 border-b border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
+      <a href="./index.html" class="font-semibold">Qihang Zhang</a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="./index.html" class="nav-link text-sm">简介</a>
+        <a href="./education.html" class="nav-link text-sm">教育</a>
+        <a href="./projects.html" class="nav-link text-sm">项目</a>
+        <a href="./skills.html" class="nav-link text-sm">技能</a>
+        <a href="./contact.html" class="nav-link text-sm active">联系</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" class="px-3 py-1 text-sm rounded border border-gray-300 dark:border-gray-700">浅色</button>
+      </div>
+    </div>
+  </header>
+  <main class="pt-20">
+    <section class="full-page-section max-w-5xl mx-auto px-4">
+      <div class="full-page-section-content">
+        <div class="pattern-cad-lines"></div>
+        
+        <!-- 页面标题 -->
+        <div class="text-center mb-12">
+          <h1 class="text-4xl font-semibold text-gray-900 dark:text-white mb-4">联系方式</h1>
+          <div class="w-20 h-1 bg-engineering mx-auto rounded"></div>
+        </div>
+        
+        <!-- 左右分栏布局 -->
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- 左侧：联系表单 -->
+          <div class="p-8 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-800 card aux-corner relative">
+            <div class="pattern-dots"></div>
+            <div class="relative z-10">
+              <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-6">发送消息</h2>
+              <form id="contactForm" class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">姓名</label>
+                  <input class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-3 focus:ring-2 focus:ring-engineering focus:border-transparent" name="name" placeholder="请输入您的姓名">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">邮箱</label>
+                  <input class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-3 focus:ring-2 focus:ring-engineering focus:border-transparent" name="email" type="email" placeholder="请输入您的邮箱">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">留言</label>
+                  <textarea class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-3 h-32 focus:ring-2 focus:ring-engineering focus:border-transparent resize-none" name="message" placeholder="请输入您的留言内容"></textarea>
+                </div>
+                <button class="w-full px-6 py-3 rounded-lg bg-engineering text-white font-medium hover:bg-gray-800 transition-colors" type="submit">提交</button>
+              </form>
+              <p id="contactStatus" class="mt-4 text-sm"></p>
+            </div>
+          </div>
+          
+          <!-- 右侧：个人信息 -->
+          <div class="p-8 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-800 card aux-corner relative">
+            <div class="pattern-fe-grid"></div>
+            <div class="relative z-10">
+              <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-6">个人信息</h2>
+              
+              <!-- 基本信息卡片 -->
+              <div class="space-y-6">
+                <div class="p-4 rounded-lg bg-gray-50 dark:bg-gray-900">
+                  <div class="flex items-center gap-3 mb-2">
+                    <div class="w-8 h-8 bg-engineering rounded-full flex items-center justify-center text-white text-sm font-semibold">张</div>
+                    <div>
+                      <div class="font-medium text-gray-900 dark:text-white">张启航</div>
+                      <div class="text-sm text-gray-600 dark:text-gray-400">Qihang Zhang</div>
+                    </div>
+                  </div>
+                  <div class="text-sm text-gray-700 dark:text-gray-300 mt-3">
+                    机械工程硕士研究生 · 有限元仿真方向
+                  </div>
+                </div>
+                
+                <!-- 联系方式 -->
+                <div>
+                  <h3 class="font-medium text-engineering mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">联系方式</h3>
+                  <div class="space-y-3">
+                    <div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                      <div class="w-8 h-8 bg-engineering/10 rounded-full flex items-center justify-center text-engineering">
+                        📧
+                      </div>
+                      <div>
+                        <div class="text-sm text-gray-500 dark:text-gray-400">邮箱</div>
+                        <div class="font-medium">zhangqihang@example.com</div>
+                      </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                      <div class="w-8 h-8 bg-engineering/10 rounded-full flex items-center justify-center text-engineering">
+                        📱
+                      </div>
+                      <div>
+                        <div class="text-sm text-gray-500 dark:text-gray-400">电话</div>
+                        <div class="font-medium">+86 186-xxxx-xxxx</div>
+                      </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                      <div class="w-8 h-8 bg-engineering/10 rounded-full flex items-center justify-center text-engineering">
+                        📍
+                      </div>
+                      <div>
+                        <div class="text-sm text-gray-500 dark:text-gray-400">位置</div>
+                        <div class="font-medium">中国 · 西安</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- 求职意向 -->
+                <div>
+                  <h3 class="font-medium text-engineering mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">求职意向</h3>
+                  <div class="p-3 rounded-lg bg-gray-50 dark:bg-gray-900">
+                    <div class="text-sm font-medium text-gray-900 dark:text-white mb-2">期望职位</div>
+                    <div class="flex flex-wrap gap-2">
+                      <span class="pill text-xs">机械结构工程师</span>
+                      <span class="pill text-xs">仿真工程师</span>
+                      <span class="pill text-xs">CAE工程师</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- 社交平台 -->
+                <div>
+                  <h3 class="font-medium text-engineering mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">社交平台</h3>
+                  <div class="grid grid-cols-2 gap-3">
+                    <a href="#" class="icon-link">
+                      <span>💼</span>
+                      <span class="text-sm">LinkedIn</span>
+                    </a>
+                    <a href="#" class="icon-link">
+                      <span>💻</span>
+                      <span class="text-sm">GitHub</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="./main.js"></script>
+</body>
+</html>
